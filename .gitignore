@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# 依赖（本项目没有第三方依赖，留着以防以后安装）
+node_modules/
+
+# 日志
+*.log

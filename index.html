@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6EC3FF">
+  <title>飞行棋 · 云端乐园</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 背景：天空、云朵、太阳 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="cloud-shape" viewBox="0 0 200 100">
+        <path d="M42 88 C24 88 10 76 10 61 C10 47 20 36 33 34 C36 17 52 6 70 6 C90 6 106 18 110 35 C114 32 119 31 124 31 C144 31 160 46 160 64 C160 78 149 88 135 88 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="cloud c1"><use href="#cloud-shape"/></svg>
+    <svg class="cloud c2"><use href="#cloud-shape"/></svg>
+    <svg class="cloud c3"><use href="#cloud-shape"/></svg>
+    <svg class="cloud c4"><use href="#cloud-shape"/></svg>
+    <svg class="cloud c5"><use href="#cloud-shape"/></svg>
+    <svg class="cloud c6"><use href="#cloud-shape"/></svg>
+  </div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-plane" data-plane-art="red" aria-hidden="true"></span>
+        <h1>飞行棋</h1>
+        <span class="brand-sub">云端乐园</span>
+      </div>
+      <nav class="top-actions" aria-label="游戏菜单">
+        <button class="icon-btn" id="btn-rules" type="button" aria-label="怎么玩" title="怎么玩">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.2a3 3 0 1 1 4.6 2.5c-.9.6-1.6 1.2-1.6 2.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="声音开关" title="声音开关" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="wave" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.6 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-restart" type="button" aria-label="重新开始" title="重新开始">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.6 3.8v4.6H15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <div class="narrator" role="status" aria-live="polite">
+      <svg class="mascot" viewBox="0 0 96 80" aria-hidden="true">
+        <path d="M24 72 C12 72 4 64 4 54 C4 45 10 38 19 37 C21 23 33 14 47 14 C60 14 71 22 74 34 C77 32 80 32 83 32 C90 32 94 38 94 45 C94 60 84 72 72 72 Z" fill="#fff" stroke="#27406B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M31 29 C32 14 45 7 59 9 C69 10 75 17 76 26 C63 21 45 22 31 29 Z" fill="#3FA9F5" stroke="#27406B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M27 30 C41 23 61 22 79 27 C75 32 67 33 59 32 C49 31 37 32 27 30 Z" fill="#27406B"/>
+        <circle cx="54" cy="17" r="3.4" fill="#FFC533"/>
+        <ellipse cx="40" cy="47" rx="4" ry="5" fill="#27406B"/>
+        <ellipse cx="64" cy="47" rx="4" ry="5" fill="#27406B"/>
+        <circle cx="41.4" cy="45" r="1.5" fill="#fff"/>
+        <circle cx="65.4" cy="45" r="1.5" fill="#fff"/>
+        <ellipse cx="30" cy="56" rx="5.5" ry="3.2" fill="#FF9FB0" opacity=".85"/>
+        <ellipse cx="74" cy="56" rx="5.5" ry="3.2" fill="#FF9FB0" opacity=".85"/>
+        <path d="M46 56 Q52 63 58 56" fill="none" stroke="#27406B" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p id="narrator-text">欢迎来到云端乐园！</p>
+    </div>
+
+    <main class="stage" id="stage">
+      <section class="panel" id="panel-0" data-player="0" aria-label="玩家 1"></section>
+      <div class="board-wrap">
+        <svg id="board" class="board" role="img" aria-label="飞行棋棋盘"></svg>
+      </div>
+      <section class="panel" id="panel-1" data-player="1" aria-label="玩家 2"></section>
+    </main>
+  </div>
+
+  <!-- 开局设置 -->
+  <div class="overlay" id="overlay-setup" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <div class="sheet setup-sheet">
+      <div class="setup-hero">
+        <div class="setup-planes" aria-hidden="true">
+          <span data-plane-art="red"></span>
+          <span data-plane-art="blue"></span>
+        </div>
+        <h2 id="setup-title">飞行棋</h2>
+        <p>云端乐园 · 双人对战</p>
+      </div>
+
+      <div class="setup-players" id="setup-players"></div>
+
+      <div class="setup-options">
+        <div class="opt-row">
+          <span class="opt-label" id="lbl-takeoff">起飞点数</span>
+          <div class="seg" data-option="takeoff" role="radiogroup" aria-labelledby="lbl-takeoff">
+            <button type="button" role="radio" data-value="six">6 点</button>
+            <button type="button" role="radio" data-value="fiveSix">5 或 6 点</button>
+            <button type="button" role="radio" data-value="even">偶数</button>
+          </div>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label" id="lbl-stars">幸运星星</span>
+          <div class="seg" data-option="stars" role="radiogroup" aria-labelledby="lbl-stars">
+            <button type="button" role="radio" data-value="on">开</button>
+            <button type="button" role="radio" data-value="off">关</button>
+          </div>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label" id="lbl-three">三次 6 点</span>
+          <div class="seg" data-option="threeSix" role="radiogroup" aria-labelledby="lbl-three">
+            <button type="button" role="radio" data-value="end">只结束回合</button>
+            <button type="button" role="radio" data-value="return">飞机返航</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-start" type="button">开始游戏</button>
+      <button class="btn-link" id="btn-howto" type="button">先看看怎么玩</button>
+    </div>
+  </div>
+
+  <!-- 玩法说明 -->
+  <div class="overlay" id="overlay-rules" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
+    <div class="sheet rules-sheet">
+      <div class="sheet-head">
+        <h2 id="rules-title">怎么玩飞行棋</h2>
+        <button class="icon-btn close-btn" id="btn-rules-close" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="rules-lead">谁先把 4 架飞机都飞到终点，谁就赢！</p>
+      <div class="rules-grid" id="rules-grid"></div>
+      <p class="rules-keys" id="rules-keys"></p>
+      <button class="btn-primary" id="btn-rules-ok" type="button">知道啦</button>
+    </div>
+  </div>
+
+  <!-- 胜利 -->
+  <div class="overlay" id="overlay-win" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+    <div class="sheet win-sheet">
+      <div class="win-medal" id="win-medal" aria-hidden="true"></div>
+      <h2 id="win-title">红队 获胜！</h2>
+      <p id="win-sub">4 架飞机全部到达终点</p>
+      <div class="win-stats" id="win-stats"></div>
+      <div class="win-actions">
+        <button class="btn-primary" id="btn-again" type="button">再玩一局</button>
+        <button class="btn-ghost" id="btn-setup" type="button">换设置</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/rules.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
