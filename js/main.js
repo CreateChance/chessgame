@@ -12,7 +12,7 @@
   var PAL = Board.PALETTE;
 
   var STORE_KEY = 'feixingqi.settings.v1';
-  var DEFAULTS = { names: ['', ''], colors: ['red', 'blue'], p2AI: false, takeoff: 'fiveSix', stars: true, threeSix: 'end', muted: false };
+  var DEFAULTS = { names: ['', ''], colors: ['red', 'blue'], p2AI: false, takeoff: 'fiveSix', stars: true, threeSix: 'end', muted: false, musicOff: false };
   var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 
   var settings = loadSettings();
@@ -20,6 +20,7 @@
   var board = null;
   var matchId = 0; // 每开一局 +1，用来让上一局残留的异步流程作废
   var busy = false;
+  var inGame = false; // 正在对局中（不是开局设置，也不是胜利画面）
   var waitingPick = null;
   var panels = [];
   var rulesReturn = null;
@@ -55,6 +56,7 @@
           if (typeof saved.stars === 'boolean') s.stars = saved.stars;
           if (['end', 'return'].indexOf(saved.threeSix) >= 0) s.threeSix = saved.threeSix;
           s.muted = !!saved.muted;
+          s.musicOff = !!saved.musicOff;
         }
       }
     } catch (e) {
@@ -182,6 +184,14 @@
         btn.setAttribute('aria-checked', on ? 'true' : 'false');
       });
     });
+    var sound = { sfx: settings.muted ? 'off' : 'on', music: settings.musicOff ? 'off' : 'on' };
+    document.querySelectorAll('.setup-options .seg[data-sound]').forEach(function (seg) {
+      seg.querySelectorAll('button').forEach(function (btn) {
+        var on = btn.dataset.value === sound[seg.dataset.sound];
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    });
   }
 
   // 中止正在进行的对局流程（重开、换设置时调用）
@@ -198,6 +208,8 @@
 
   function openSetup() {
     abortGame();
+    inGame = false;
+    syncMusic();
     refreshSetup();
     $('overlay-win').hidden = true;
     $('overlay-setup').hidden = false;
@@ -314,6 +326,8 @@
     $('overlay-setup').hidden = true;
     $('overlay-win').hidden = true;
     syncInert();
+    inGame = true;
+    syncMusic();
     say('新的一局开始啦！');
     beginTurn();
   }
@@ -504,6 +518,8 @@
   function showWin() {
     var st = game.state;
     var w = st.players[st.winner];
+    inGame = false;
+    syncMusic(); // 先把背景音乐停掉，让胜利音乐响起来
     board.setTurn(null);
     busy = false;
     updatePanels();
@@ -758,9 +774,26 @@
     settings.muted = m;
     Sound.setMuted(m);
     var btn = $('btn-sound');
-    btn.classList.toggle('is-muted', m);
+    btn.classList.toggle('is-off', m);
     btn.setAttribute('aria-pressed', m ? 'false' : 'true');
     saveSettings();
+    refreshSetup();
+  }
+
+  function setMusicOff(off) {
+    settings.musicOff = off;
+    var btn = $('btn-music');
+    btn.classList.toggle('is-off', off);
+    btn.setAttribute('aria-pressed', off ? 'false' : 'true');
+    syncMusic();
+    saveSettings();
+    refreshSetup();
+  }
+
+  // 背景音乐只在对局中播放；关掉开关、回到设置、或者分出胜负时停
+  function syncMusic() {
+    if (inGame && !settings.musicOff) Sound.musicStart();
+    else Sound.musicStop();
   }
 
   function init() {
@@ -784,6 +817,7 @@
     buildSetup();
     installPlaneSymbols();
     setMuted(settings.muted);
+    setMusicOff(settings.musicOff);
 
     // 浏览器要求先有用户操作才能出声
     document.addEventListener('pointerdown', Sound.unlock);
@@ -809,6 +843,13 @@
       Sound.unlock();
       setMuted(!settings.muted);
       Sound.play('click');
+      if (inGame) say(settings.muted ? '音效关掉啦' : '音效打开啦');
+    });
+    $('btn-music').addEventListener('click', function () {
+      Sound.unlock();
+      setMusicOff(!settings.musicOff);
+      Sound.play('click');
+      if (inGame) say(settings.musicOff ? '背景音乐关掉啦' : '背景音乐来啦～');
     });
     $('btn-again').addEventListener('click', function () {
       Sound.play('click');
@@ -834,6 +875,21 @@
       restartTimer = setTimeout(function () {
         restart.classList.remove('is-confirm');
       }, 2600);
+    });
+
+    document.querySelectorAll('.setup-options .seg[data-sound]').forEach(function (seg) {
+      seg.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var on = btn.dataset.value === 'on';
+        Sound.unlock();
+        if (seg.dataset.sound === 'music') {
+          setMusicOff(!on);
+        } else {
+          setMuted(!on);
+          Sound.play('click');
+        }
+      });
     });
 
     // 点遮罩空白处关闭玩法说明

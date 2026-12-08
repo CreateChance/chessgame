@@ -38,7 +38,10 @@
         <button class="icon-btn" id="btn-rules" type="button" aria-label="怎么玩" title="怎么玩">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.2a3 3 0 1 1 4.6 2.5c-.9.6-1.6 1.2-1.6 2.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg>
         </button>
-        <button class="icon-btn" id="btn-sound" type="button" aria-label="声音开关" title="声音开关" aria-pressed="true">
+        <button class="icon-btn" id="btn-music" type="button" aria-label="背景音乐开关" title="背景音乐开关" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.6V6.3l10-2.1v11.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17.6" r="2.7" fill="currentColor"/><circle cx="16.5" cy="15.6" r="2.7" fill="currentColor"/><path class="mute" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="音效开关" title="音效开关" aria-pressed="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="wave" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.6 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         </button>
         <button class="icon-btn" id="btn-restart" type="button" aria-label="重新开始" title="重新开始">
@@ -108,6 +111,21 @@
           <div class="seg" data-option="threeSix" role="radiogroup" aria-labelledby="lbl-three">
             <button type="button" role="radio" data-value="end">只结束回合</button>
             <button type="button" role="radio" data-value="return">飞机返航</button>
+          </div>
+        </div>
+        <div class="opt-row opt-row-sound">
+          <span class="opt-label" id="lbl-sound">声音</span>
+          <div class="sound-toggles">
+            <span class="mini-label" id="lbl-sfx">音效</span>
+            <div class="seg seg-small" data-sound="sfx" role="radiogroup" aria-labelledby="lbl-sfx">
+              <button type="button" role="radio" data-value="on">开</button>
+              <button type="button" role="radio" data-value="off">关</button>
+            </div>
+            <span class="mini-label" id="lbl-bgm">音乐</span>
+            <div class="seg seg-small" data-sound="music" role="radiogroup" aria-labelledby="lbl-bgm">
+              <button type="button" role="radio" data-value="on">开</button>
+              <button type="button" role="radio" data-value="off">关</button>
+            </div>
           </div>
         </div>
       </div>
